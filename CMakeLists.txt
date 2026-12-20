@@ -321,6 +321,8 @@ set(SOURCES ${VP_COMMON_SOURCES} ${VP_BACKEND_SOURCES})
 
 # 创建核心静态库
 add_library(voiceprint STATIC ${SOURCES})
+# Allow the archive to be linked into shared libraries such as VoiceKit.
+set_target_properties(voiceprint PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # 为核心库添加包含目录
 target_include_directories(voiceprint
